@@ -1,0 +1,45 @@
+@TaskApi_HostAddress = http://localhost:5080
+
+### List all tasks
+GET {{TaskApi_HostAddress}}/api/tasks
+
+### Get summary counts
+GET {{TaskApi_HostAddress}}/api/tasks/summary
+
+### Create a task
+POST {{TaskApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Write final assessment README",
+  "priority": "High",
+  "tags": ["course", "writeup"],
+  "notes": "Cover setup, run steps and feature callouts."
+}
+
+### Get a task by id (replace {{id}} with a real id from the list above)
+GET {{TaskApi_HostAddress}}/api/tasks/{{id}}
+
+### Update a task
+PUT {{TaskApi_HostAddress}}/api/tasks/{{id}}
+Content-Type: application/json
+
+{
+  "title": "Write final assessment README",
+  "isCompleted": true,
+  "priority": "High",
+  "tags": ["course", "writeup", "done"],
+  "notes": "Finished."
+}
+
+### Delete a task
+DELETE {{TaskApi_HostAddress}}/api/tasks/{{id}}
+
+### Invalid request — empty title, should return 400
+POST {{TaskApi_HostAddress}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "",
+  "priority": "Low"
+}
